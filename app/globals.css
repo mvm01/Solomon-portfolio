@@ -1,0 +1,703 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(238, 238, 236, 0.96), rgba(198, 198, 196, 0.82) 42%, rgba(122, 122, 122, 0.28) 100%),
+    linear-gradient(180deg, #d7d7d5 0%, #c4c4c2 48%, #bebebc 100%);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+::selection {
+  background: rgba(192, 192, 192, 0.45);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.1), transparent 32%),
+    linear-gradient(300deg, rgba(43, 43, 43, 0.04), transparent 30%);
+  opacity: 0.9;
+}
+
+.site-layout {
+  @apply relative isolate overflow-x-hidden;
+}
+
+.site-layout__glow {
+  @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] opacity-90;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.52), rgba(229, 228, 226, 0.26) 48%, rgba(90, 90, 90, 0.1) 100%);
+}
+
+.site-home__stack {
+  @apply mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-16 sm:px-6 lg:px-8;
+}
+
+.panel {
+  @apply rounded-[2rem] shadow-soft backdrop-blur;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background:
+    linear-gradient(160deg, rgba(244, 244, 242, 0.78), rgba(196, 196, 194, 0.6)),
+    rgba(222, 222, 220, 0.58);
+  box-shadow:
+    0 18px 40px rgba(43, 43, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.panel--section {
+  @apply px-6 py-16 sm:px-8 lg:px-12 lg:py-20;
+}
+
+.panel--card {
+  @apply rounded-[1.5rem] p-6 shadow-soft;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background:
+    linear-gradient(155deg, rgba(242, 242, 240, 0.92), rgba(189, 189, 187, 0.68)),
+    rgba(220, 220, 218, 0.72);
+  box-shadow:
+    0 18px 35px rgba(43, 43, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.button {
+  @apply inline-flex items-center justify-center rounded-full text-center text-sm font-medium;
+}
+
+.button--primary {
+  @apply bg-graphite px-6 py-3 text-white;
+  box-shadow: 0 12px 28px rgba(43, 43, 43, 0.18);
+}
+
+.button--primary:hover {
+  background-color: rgba(43, 43, 43, 0.9);
+  transform: translateY(-1px);
+}
+
+.button--secondary {
+  @apply border px-6 py-3 text-graphite;
+  border-color: rgba(43, 43, 43, 0.15);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(229, 228, 226, 0.22));
+}
+
+.button--secondary:hover {
+  border-color: rgba(43, 43, 43, 0.3);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(229, 228, 226, 0.32));
+  transform: translateY(-1px);
+}
+
+.button--menu {
+  @apply inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium text-graphite md:hidden;
+  border-color: rgba(43, 43, 43, 0.15);
+}
+
+.button--mobile {
+  @apply rounded-2xl px-4 py-3;
+}
+
+.section-heading {
+  @apply max-w-3xl;
+}
+
+.section-heading__eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.24em];
+  color: rgba(43, 43, 43, 0.6);
+}
+
+.section-heading__title {
+  @apply mt-4 text-3xl font-semibold tracking-tight text-graphite sm:text-4xl;
+}
+
+.section-heading__description {
+  @apply mt-4 text-base leading-7 sm:text-lg;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.navbar {
+  @apply sticky top-0 z-50 border-b backdrop-blur-xl;
+  border-color: rgba(255, 255, 255, 0.24);
+  background:
+    linear-gradient(180deg, rgba(226, 226, 224, 0.84), rgba(198, 198, 196, 0.72)),
+    rgba(207, 207, 205, 0.72);
+}
+
+.navbar__inner {
+  @apply mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8;
+}
+
+.navbar__brand {
+  @apply text-lg font-semibold tracking-[0.18em] text-graphite;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.navbar__links {
+  @apply hidden items-center gap-6 md:flex;
+}
+
+.navbar__link {
+  @apply text-sm text-graphite;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.navbar__link:hover {
+  color: rgba(43, 43, 43, 1);
+}
+
+.navbar__cta {
+  @apply inline-flex items-center justify-center rounded-full bg-graphite px-5 py-3 text-center text-sm font-medium text-white;
+}
+
+.navbar__cta:hover {
+  background-color: rgba(43, 43, 43, 0.9);
+}
+
+.navbar__mobile {
+  @apply border-t px-4 py-4 md:hidden;
+  border-color: rgba(43, 43, 43, 0.1);
+  background:
+    linear-gradient(180deg, rgba(234, 234, 232, 0.94), rgba(206, 206, 204, 0.9)),
+    rgba(218, 218, 216, 0.92);
+}
+
+.navbar__mobile-list {
+  @apply mx-auto flex max-w-7xl flex-col gap-3;
+}
+
+.navbar__mobile-link {
+  @apply rounded-2xl border px-4 py-3 text-sm;
+  border-color: rgba(43, 43, 43, 0.1);
+  color: rgba(43, 43, 43, 0.78);
+}
+
+.navbar__mobile-cta {
+  @apply inline-flex items-center justify-center rounded-2xl bg-graphite px-4 py-3 text-center text-sm font-medium text-white;
+}
+
+.navbar__mobile-cta:hover {
+  background-color: rgba(43, 43, 43, 0.9);
+}
+
+.hero {
+  @apply mx-auto w-full max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8 lg:pt-20;
+}
+
+.hero__panel {
+  @apply overflow-hidden rounded-[2rem] shadow-soft backdrop-blur;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.44), transparent 32%),
+    linear-gradient(145deg, rgba(236, 236, 234, 0.9), rgba(184, 184, 182, 0.74));
+  box-shadow:
+    0 24px 55px rgba(43, 43, 43, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.hero__layout {
+  @apply grid gap-10 px-6 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:px-12 lg:py-20;
+}
+
+.hero__content {
+  @apply min-w-0 self-center;
+}
+
+.hero__signals {
+  @apply flex flex-wrap gap-3;
+}
+
+.hero__signal {
+  @apply rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em];
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.22);
+  color: rgba(43, 43, 43, 0.74);
+}
+
+.hero__eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.24em];
+  color: rgba(43, 43, 43, 0.6);
+}
+
+.hero__title {
+  @apply mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-graphite sm:text-5xl lg:text-6xl;
+  text-wrap: balance;
+}
+
+.hero__description {
+  @apply mt-6 max-w-2xl text-lg leading-8;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.hero__actions {
+  @apply mt-8 flex flex-col gap-4 sm:flex-row;
+}
+
+.hero__stats {
+  @apply mt-10 grid gap-4 sm:grid-cols-3;
+}
+
+.hero__stat {
+  @apply rounded-[1.4rem] px-5 py-4;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hero__stat-value {
+  @apply text-2xl font-semibold tracking-tight text-graphite;
+}
+
+.hero__stat-label {
+  @apply mt-1 text-xs font-medium uppercase tracking-[0.22em];
+  color: rgba(43, 43, 43, 0.58);
+}
+
+.hero__aside {
+  @apply relative;
+}
+
+.hero__frame {
+  @apply rounded-[1.75rem] p-5;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background:
+    linear-gradient(180deg, rgba(219, 219, 217, 0.62), rgba(175, 175, 173, 0.46)),
+    rgba(205, 205, 203, 0.36);
+}
+
+.hero__frame-header {
+  @apply mb-5 flex items-start justify-between gap-4;
+}
+
+.hero__frame-eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.22em];
+  color: rgba(43, 43, 43, 0.54);
+}
+
+.hero__frame-title {
+  @apply mt-2 max-w-xs text-lg font-semibold tracking-tight text-graphite;
+}
+
+.hero__frame-pill {
+  @apply rounded-full px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em];
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.18);
+  color: rgba(43, 43, 43, 0.66);
+}
+
+.hero__cards {
+  @apply grid gap-4;
+}
+
+.hero__card {
+  @apply rounded-[1.5rem] p-6 shadow-soft;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(155deg, rgba(246, 246, 244, 0.86), rgba(187, 187, 185, 0.58)),
+    rgba(218, 218, 216, 0.72);
+}
+
+.hero__card-top {
+  @apply flex items-center justify-between gap-4;
+}
+
+.hero__card-icon {
+  @apply h-10 w-10 rounded-full shadow-sm;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(192, 192, 192, 0.9) 70%, rgba(43, 43, 43, 0.2));
+}
+
+.hero__card-index {
+  @apply text-xs font-semibold uppercase tracking-[0.24em];
+  color: rgba(43, 43, 43, 0.46);
+}
+
+.hero__card-copy {
+  @apply mt-6 text-base leading-7;
+  color: rgba(43, 43, 43, 0.76);
+}
+
+.problem {
+  @apply scroll-mt-28 rounded-[2rem] px-6 py-16 shadow-soft backdrop-blur sm:px-8 lg:px-12 lg:py-20;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(232, 232, 230, 0.72), rgba(191, 191, 189, 0.56)),
+    rgba(214, 214, 212, 0.58);
+}
+
+.problem__grid {
+  @apply mt-10 grid gap-5 lg:grid-cols-3;
+}
+
+.problem__card {
+  @apply rounded-[1.5rem] p-6 shadow-soft;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background:
+    linear-gradient(155deg, rgba(243, 243, 241, 0.88), rgba(193, 193, 191, 0.64)),
+    rgba(220, 220, 218, 0.68);
+}
+
+.problem__meta {
+  @apply flex items-center justify-between gap-3;
+}
+
+.problem__index {
+  @apply text-sm font-semibold;
+  color: rgba(43, 43, 43, 0.48);
+}
+
+.problem__label {
+  @apply rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em];
+  background: rgba(255, 255, 255, 0.24);
+  color: rgba(43, 43, 43, 0.58);
+}
+
+.problem__title {
+  @apply mt-6 text-xl font-semibold text-graphite;
+}
+
+.problem__description {
+  @apply mt-3 text-sm leading-7;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.solution {
+  @apply scroll-mt-28 rounded-[2rem] px-6 py-16 shadow-soft backdrop-blur sm:px-8 lg:px-12 lg:py-20;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(232, 232, 230, 0.74), rgba(188, 188, 186, 0.56)),
+    rgba(214, 214, 212, 0.6);
+}
+
+.solution__grid {
+  @apply mt-10 grid gap-5 md:grid-cols-2;
+}
+
+.solution__card {
+  @apply rounded-[1.5rem] p-6 shadow-soft;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(155deg, rgba(244, 244, 242, 0.88), rgba(194, 194, 192, 0.64)),
+    rgba(221, 221, 219, 0.68);
+}
+
+.solution__meta {
+  @apply mb-5 flex items-center justify-between gap-3;
+}
+
+.solution__label,
+.solution__index {
+  @apply rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em];
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.solution__label {
+  color: rgba(43, 43, 43, 0.56);
+}
+
+.solution__index {
+  color: rgba(43, 43, 43, 0.46);
+}
+
+.solution__title {
+  @apply text-xl font-semibold text-graphite;
+}
+
+.solution__description {
+  @apply mt-4 text-sm leading-7;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.process {
+  @apply scroll-mt-28 rounded-[2rem] px-6 py-16 shadow-soft backdrop-blur sm:px-8 lg:px-12 lg:py-20;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(230, 230, 228, 0.74), rgba(188, 188, 186, 0.55)),
+    rgba(212, 212, 210, 0.58);
+}
+
+.process__grid {
+  @apply mt-10 grid gap-5 lg:grid-cols-4;
+}
+
+.process__card {
+  @apply rounded-[1.5rem] p-6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(180deg, rgba(242, 242, 240, 0.84), rgba(199, 199, 197, 0.58)),
+    rgba(221, 221, 219, 0.68);
+}
+
+.process__index {
+  @apply text-sm font-semibold;
+  color: rgba(43, 43, 43, 0.48);
+}
+
+.process__title {
+  @apply mt-4 text-xl font-semibold text-graphite;
+}
+
+.process__outcome {
+  @apply mt-3 text-sm font-semibold tracking-tight;
+  color: rgba(43, 43, 43, 0.88);
+}
+
+.process__description {
+  @apply mt-3 text-sm leading-7;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.testimonials {
+  @apply scroll-mt-28 rounded-[2rem] px-6 py-16 shadow-soft backdrop-blur sm:px-8 lg:px-12 lg:py-20;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(231, 231, 229, 0.74), rgba(188, 188, 186, 0.56)),
+    rgba(214, 214, 212, 0.58);
+}
+
+.testimonials__grid {
+  @apply mt-10 grid gap-5 lg:grid-cols-3;
+}
+
+.testimonials__card {
+  @apply rounded-[1.5rem] p-6 shadow-soft;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(155deg, rgba(244, 244, 242, 0.88), rgba(191, 191, 189, 0.62)),
+    rgba(220, 220, 218, 0.68);
+}
+
+.testimonials__rating {
+  @apply mb-5 flex gap-2;
+}
+
+.testimonials__dot {
+  @apply h-2.5 w-2.5 rounded-full;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(192, 192, 192, 0.88) 70%, rgba(43, 43, 43, 0.22));
+}
+
+.testimonials__quote {
+  @apply text-base leading-7;
+  color: rgba(43, 43, 43, 0.78);
+}
+
+.testimonials__meta {
+  @apply mt-8;
+}
+
+.testimonials__name {
+  @apply text-sm font-semibold text-graphite;
+}
+
+.testimonials__company {
+  @apply text-sm;
+  color: rgba(43, 43, 43, 0.58);
+}
+
+.testimonials__impact {
+  @apply mt-4 text-xs font-semibold uppercase tracking-[0.22em];
+  color: rgba(43, 43, 43, 0.52);
+}
+
+.contact {
+  @apply scroll-mt-28 rounded-[2rem] px-6 py-16 shadow-soft backdrop-blur sm:px-8 lg:px-12 lg:py-20;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(232, 232, 230, 0.76), rgba(187, 187, 185, 0.58)),
+    rgba(214, 214, 212, 0.6);
+}
+
+.contact__layout {
+  @apply grid gap-10 lg:grid-cols-[0.9fr_1.1fr];
+}
+
+.contact__content {
+  @apply flex flex-col gap-6;
+}
+
+.contact__assurance {
+  @apply grid gap-4;
+}
+
+.contact__assurance-item {
+  @apply flex items-start gap-3 rounded-[1.4rem] px-4 py-4;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.contact__assurance-mark {
+  @apply mt-1 h-3 w-3 rounded-full;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(192, 192, 192, 0.9) 70%, rgba(43, 43, 43, 0.22));
+}
+
+.contact__assurance-copy {
+  @apply text-sm leading-7;
+  color: rgba(43, 43, 43, 0.74);
+}
+
+.contact__form {
+  @apply grid gap-4 rounded-[1.75rem] p-6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(180deg, rgba(243, 243, 241, 0.84), rgba(200, 200, 198, 0.58)),
+    rgba(221, 221, 219, 0.7);
+}
+
+.contact__field {
+  @apply grid gap-2 text-sm font-medium text-graphite;
+}
+
+.contact__input {
+  @apply rounded-2xl border px-4 py-3 text-sm outline-none;
+  border-color: rgba(43, 43, 43, 0.12);
+  background-color: rgba(255, 255, 255, 0.66);
+}
+
+.contact__textarea {
+  @apply rounded-2xl border px-4 py-3 text-sm outline-none;
+  border-color: rgba(43, 43, 43, 0.12);
+  background-color: rgba(255, 255, 255, 0.66);
+}
+
+.contact__input:focus,
+.contact__textarea:focus {
+  border-color: rgba(43, 43, 43, 0.35);
+}
+
+.contact__honeypot {
+  @apply hidden;
+}
+
+.contact__submit {
+  @apply inline-flex items-center justify-center rounded-full bg-graphite px-6 py-3 text-center text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-70;
+}
+
+.contact__submit:hover {
+  background-color: rgba(43, 43, 43, 0.9);
+}
+
+.contact__status {
+  @apply text-sm;
+}
+
+.contact__status--success {
+  @apply text-emerald-700;
+}
+
+.contact__status--error {
+  @apply text-red-600;
+}
+
+.footer {
+  @apply mx-auto w-full max-w-7xl px-4 pb-8 pt-4 sm:px-6 lg:px-8;
+}
+
+.footer__panel {
+  @apply rounded-[2rem] px-6 py-8 shadow-soft backdrop-blur sm:px-8;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(229, 229, 227, 0.76), rgba(190, 190, 188, 0.56)),
+    rgba(214, 214, 212, 0.58);
+}
+
+.footer__layout {
+  @apply flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.footer__brand {
+  @apply text-lg font-semibold tracking-[0.18em] text-graphite;
+}
+
+.footer__description {
+  @apply mt-2 max-w-xl text-sm leading-6;
+  color: rgba(43, 43, 43, 0.65);
+}
+
+.footer__nav {
+  @apply flex flex-wrap gap-4;
+}
+
+.footer__link {
+  @apply text-sm text-graphite;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.footer__link:hover {
+  color: rgba(43, 43, 43, 1);
+}
+
+.legal-page {
+  @apply mx-auto w-full max-w-4xl px-4 py-20 sm:px-6 lg:px-8;
+}
+
+.legal-page__panel {
+  @apply rounded-[2rem] px-6 py-16 shadow-soft backdrop-blur sm:px-8 lg:px-12 lg:py-20;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(232, 232, 230, 0.76), rgba(188, 188, 186, 0.58)),
+    rgba(214, 214, 212, 0.6);
+}
+
+@media (max-width: 1023px) {
+  .hero__stats {
+    @apply grid-cols-1;
+  }
+
+  .hero__frame-header {
+    @apply flex-col items-start;
+  }
+}
+
+.legal-page__eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.24em];
+  color: rgba(43, 43, 43, 0.6);
+}
+
+.legal-page__title {
+  @apply mt-4 text-4xl font-semibold tracking-tight text-graphite;
+}
+
+.legal-page__intro {
+  @apply mt-4 max-w-2xl text-base leading-7;
+  color: rgba(43, 43, 43, 0.72);
+}
+
+.legal-page__sections {
+  @apply mt-10 space-y-8;
+}
+
+.legal-page__section {
+  @apply border-t pt-8;
+  border-color: rgba(43, 43, 43, 0.1);
+}
+
+.legal-page__section-title {
+  @apply text-xl font-semibold text-graphite;
+}
+
+.legal-page__section-copy {
+  @apply mt-3 text-sm leading-7;
+  color: rgba(43, 43, 43, 0.72);
+}
