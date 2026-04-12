@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { heroHighlights, heroSignals, heroStats } from "@/lib/site";
+import { heroSignals, heroStats } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -39,28 +39,6 @@ export function Hero() {
               ))}
             </div>
           </div>
-          <aside className="hero__aside">
-            <div className="hero__frame">
-              <div className="hero__frame-header">
-                <div>
-                  <p className="hero__frame-eyebrow">Engagement Lens</p>
-                  <h2 className="hero__frame-title">From messy ops to reliable execution</h2>
-                </div>
-                <div className="hero__frame-pill">Portfolio-safe demo</div>
-              </div>
-              <div className="hero__cards">
-                {heroHighlights.map((item, index) => (
-                  <article key={item} className="hero__card">
-                    <div className="hero__card-top">
-                      <div className="hero__card-icon" />
-                      <span className="hero__card-index">0{index + 1}</span>
-                    </div>
-                    <p className="hero__card-copy">{item}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </section>

@@ -11,7 +11,12 @@ export class MockProvider implements DataProvider {
     };
 
     submissionStore.unshift(record);
-    console.info("[MockProvider] Stored lead", record);
+    console.info("[MockProvider] Stored lead", {
+      id: record.id,
+      createdAt: record.createdAt,
+      hasCompany: Boolean(record.company),
+      hasMessage: Boolean(record.message),
+    });
 
     return record;
   }

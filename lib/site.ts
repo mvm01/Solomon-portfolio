@@ -18,12 +18,6 @@ export const navigationLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
-export const heroHighlights = [
-  "Workflow diagnosis that exposes drag across teams, tooling, and handoffs.",
-  "Data optimization foundations that make automation reliable instead of fragile.",
-  "Custom AI systems designed for margin, speed, and operational clarity.",
-];
-
 export const heroSignals = ["Workflow Clarity", "AI Readiness", "Custom Tooling"];
 
 export const heroStats = [
